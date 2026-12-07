@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Liquibase runs on its own Java 21, which does not know this Java 25 flag
+JDK_JAVA_OPTIONS=$(printf '%s' "${JDK_JAVA_OPTIONS:-}" | sed 's/-XX:+UseCompactObjectHeaders//g')
+export JDK_JAVA_OPTIONS
+
 cd liquibase
 sh ./migrate.sh
 if [ $? -ne 0 ]; then
