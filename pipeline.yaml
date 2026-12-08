@@ -52,3 +52,4 @@ stages:
       migrations: true
       sonarAnalysis: true
       sonarReferenceBranch: master
+      jdkVersion: '1.25'

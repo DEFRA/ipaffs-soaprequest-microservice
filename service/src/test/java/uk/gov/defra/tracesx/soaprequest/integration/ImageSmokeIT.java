@@ -78,7 +78,10 @@ class ImageSmokeIT {
         .withCreateContainerCmdModifier(cmd -> cmd.withUser(KUBERNETES_USER))
         .withEnv(serviceEnvironment())
         .withLogConsumer(new Slf4jLogConsumer(log).withPrefix("service-image"))
-        .waitingFor(Wait.forLogMessage(".*Started SoapRequestApplication.*", 1)
+        // Wait for readiness, which flips after the ready listeners run, not the started log line
+        .waitingFor(Wait.forHttp("/admin/health-check")
+            .forPort(SERVICE_PORT)
+            .forStatusCode(200)
             .withStartupTimeout(Duration.ofMinutes(2)));
     service.start();
   }
