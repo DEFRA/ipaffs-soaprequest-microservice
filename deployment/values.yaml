@@ -1,4 +1,9 @@
 service: soaprequest-service
+
+networkPolicy:
+  allowedCallers:
+    - soapsearch-service
+
 container:
   replicas: 1
 readinessProbe:
